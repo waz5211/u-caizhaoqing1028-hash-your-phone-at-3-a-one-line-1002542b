@@ -7,6 +7,9 @@ Writes the single sentence to /output/entry.txt, falling back to
 
 import os
 
+# Contest cap for the one-line entry; validated before writing.
+MAX_CHARS = 140
+
 LINE = (
     "I'm at 3% — tell my charger I loved it, close my 47 tabs "
     "without looking, and bury me face-down so I don't light up "
@@ -15,7 +18,10 @@ LINE = (
 
 
 def main() -> None:
-    assert len(LINE) <= 140, f"line is {len(LINE)} chars, over the 140 limit"
+    # Fail fast if a future edit pushes the joke over the contest limit.
+    assert len(LINE) <= MAX_CHARS, (
+        f"line is {len(LINE)} chars, over the {MAX_CHARS} limit"
+    )
 
     for directory in ("/output", os.path.join(os.getcwd(), "output")):
         try:
